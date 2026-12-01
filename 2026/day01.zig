@@ -45,14 +45,17 @@ pub fn main() !void {
         try records.append(allocator, Record{ .k = entry.key_ptr.*, .v = entry.value_ptr.* });
     }
 
-    const records_list = try records.toOwnedSlice(allocator);
+    // convert arraylist to slice
+    const records_slice = try records.toOwnedSlice(allocator);
 
-    std.mem.sort(Record, records_list, {}, cmpByRecord);
-    // std.debug.print("records: {any}\n", .{records_list});
+    // sort
+    std.mem.sort(Record, records_slice, {}, cmpByRecord);
 
-    const pa_result = records_list[records_list.len - 1].k * records_list[records_list.len - 2].k * records_list[records_list.len - 3].k;
+    // part A
+    const pa_result = records_slice[records_slice.len - 1].k * records_slice[records_slice.len - 2].k * records_slice[records_slice.len - 3].k;
     std.debug.print("partA: {}\n", .{pa_result});
 
-    const pb_result = records_list[0].k * records_list[1].k * records_list[2].k;
+    // part B
+    const pb_result = records_slice[0].k * records_slice[1].k * records_slice[2].k;
     std.debug.print("partB: {}\n", .{pb_result});
 }
