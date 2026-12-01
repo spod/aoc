@@ -2,6 +2,7 @@
 
 test_input = []
 
+
 def part1(input):
     return None
 
@@ -11,7 +12,8 @@ def part2(input):
 
 
 import os.path
-day = os.path.basename(__file__).split('.')[0][-2:]
+
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

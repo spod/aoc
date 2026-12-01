@@ -1,12 +1,10 @@
 #! /usr/bin/env python
 
-test_input = [
-    "16,1,2,0,4,2,7,1,2,14"
-]
+test_input = ["16,1,2,0,4,2,7,1,2,14"]
 
 
 def part1(input):
-    crabs = [int(x) for x in input[0].split(',')]
+    crabs = [int(x) for x in input[0].split(",")]
     minFuelCost = None
     for pos in range(min(crabs), max(crabs) + 1):
         cost = fuel_cost(crabs, pos)
@@ -29,7 +27,7 @@ def fuel_cost(crabs, target_position, linear=True):
 
 
 def part2(input):
-    crabs = [int(x) for x in input[0].split(',')]
+    crabs = [int(x) for x in input[0].split(",")]
     minFuelCost = None
     for pos in range(min(crabs), max(crabs) + 1):
         cost = fuel_cost(crabs, pos, False)
@@ -39,7 +37,8 @@ def part2(input):
 
 
 import os.path
-day = os.path.basename(__file__).split('.')[0][-2:]
+
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

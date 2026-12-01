@@ -13,7 +13,7 @@ test_input = [
     "1359912421",
     "3125421639",
     "1293138521",
-    "2311944581"
+    "2311944581",
 ]
 
 
@@ -28,6 +28,7 @@ def pg(g):
     for r in g:
         print(" ".join([str(c) for c in r]))
 
+
 # A* search through grid, so need a goal function!
 # Based on https://leetcode.com/problems/shortest-path-in-binary-matrix/discuss/313347/A*-search-in-Python
 
@@ -38,6 +39,7 @@ def get_goal_function(grid):
 
     def bottom_right(cell):
         return cell == (max_r, max_c)
+
     return bottom_right
 
 
@@ -54,18 +56,19 @@ def get_successor_function(grid):
         results = []
         # up
         if r - 1 >= 0:
-            results.append((r-1, c))
+            results.append((r - 1, c))
         # down
         if r + 1 <= max_r:
-            results.append((r+1, c))
+            results.append((r + 1, c))
         # left
         if c - 1 >= 0:
-            results.append((r, c-1))
+            results.append((r, c - 1))
         # right
         if c + 1 <= max_c:
-            results.append((r, c+1))
+            results.append((r, c + 1))
         print(f"cell: {cell}, adjacent: {results}")
         return results
+
     return get_adjacent_cells
 
 
@@ -87,8 +90,7 @@ def a_star_graph_search(start, goal_function, successor_function, heuristic):
         for successor in successor_function(node):
             priority = distance[node] + 1 + heuristic(successor)
             frontier.put((priority, successor))
-            if (successor not in distance
-                    or distance[node] + 1 < distance[successor]):
+            if successor not in distance or distance[node] + 1 < distance[successor]:
                 distance[successor] = distance[node] + 1
                 came_from[successor] = node
     return None
@@ -114,6 +116,7 @@ def get_heuristic(grid):
         distance = sum([abs(max_r - i), abs(max_c - j)])
         # how to combine cost + distance to get the right heuristic??
         return cost + distance
+
     return get_clear_distance_from_goal
 
 
@@ -131,12 +134,11 @@ def part1(input):
         start=(0, 0),
         goal_function=get_goal_function(grid),
         successor_function=get_successor_function(grid),
-        heuristic=get_heuristic(grid)
+        heuristic=get_heuristic(grid),
     )
     print(shortest_path)
     print(" ".join([str(grid[t[0]][t[1]]) for t in shortest_path]))
-    print(sum([grid[t[0]][t[1]]
-          for t in shortest_path[1:]]))  # skip origin cell
+    print(sum([grid[t[0]][t[1]] for t in shortest_path[1:]]))  # skip origin cell
     return None
 
 
@@ -144,7 +146,7 @@ def part2(input):
     return None
 
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

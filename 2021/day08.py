@@ -16,7 +16,7 @@ test_input = [
     "dbcfg fgd bdegcaf fgec aegbdf ecdfab fbedc dacgb gdcebf gf | cefg dcbef fcge gbcadfe",
     "bdfegc cbegaf gecbf dfcage bdacg ed bedf ced adcbefg gebcd | ed bcgafe cdgba cbgef",
     "egadfb cdbfeg cegd fecab cgb gbdefca cg fgcdab egfdb bfceg | gbdfcae bgc cg cgb",
-    "gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce"
+    "gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce",
 ]
 
 
@@ -31,39 +31,28 @@ digits_to_binary = {
     6: 0b1101111,
     7: 0b1010010,
     8: 0b1111111,
-    9: 0b1111011
+    9: 0b1111011,
 }
 
 digits_to_chrs = {
-    0: 'abcefg',
-    1: 'cf',
-    2: 'acdeg',
-    3: 'acdfg',
-    4: 'bcdf',
-    5: 'abdfg',
-    6: 'abdefg',
-    7: 'acf',
-    8: 'abcdefg',
-    9: 'abcdfg'
+    0: "abcefg",
+    1: "cf",
+    2: "acdeg",
+    3: "acdfg",
+    4: "bcdf",
+    5: "abdfg",
+    6: "abdefg",
+    7: "acf",
+    8: "abcdefg",
+    9: "abcdfg",
 }
 
-digits_to_len = {
-    0: 6,
-    1: 2,
-    2: 5,
-    3: 5,
-    4: 4,
-    5: 5,
-    6: 6,
-    7: 3,
-    8: 7,
-    9: 6
-}
+digits_to_len = {0: 6, 1: 2, 2: 5, 3: 5, 4: 4, 5: 5, 6: 6, 7: 3, 8: 7, 9: 6}
 
 
 def parse_line(line):
-    parts = line.split(' | ')
-    return (parts[0].split(' '), parts[1].split(' '))
+    parts = line.split(" | ")
+    return (parts[0].split(" "), parts[1].split(" "))
 
 
 def part1(data):
@@ -120,7 +109,6 @@ def part2(data):
     ]
 
     for line in data:
-
         # substitution from original to scrambled
         key = {}
 
@@ -141,7 +129,7 @@ def part2(data):
                 num_to_seq[n] = seq
                 for c in digits_to_chrs[n]:
                     if len(candidates[c]) == 0:
-                        #print(f"{n}) adding {seq} as candidate for {c}")
+                        # print(f"{n}) adding {seq} as candidate for {c}")
                         candidates[c] |= set(list(seq))
         # now figure out the rest!
         # - reduce
@@ -156,11 +144,12 @@ def part2(data):
             if len(v) == 1:
                 key[k] = v.pop()
 
-        to_solve = set(list(range(0, 9+1))) - set(num_to_seq.keys())
+        to_solve = set(list(range(0, 9 + 1))) - set(num_to_seq.keys())
         print("To solve:", to_solve)
 
         print(f"known key: {key}")
     return None
+
 
 def reduce(candidates):
     # - reduce
@@ -194,11 +183,11 @@ def reduce(candidates):
     return result
 
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 # print("test part 1:", part1(test_input))
 # print("part 1:", part1(input))
 print("test part 2:", part2(single_test_input))
-#print("test part 2:", part2(test_input))
+# print("test part 2:", part2(test_input))
 # print("part 2:", part2(input))

@@ -1,7 +1,7 @@
 #! /usr/bin/env python
 import os.path
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 
 test_input_raw = """
 1000

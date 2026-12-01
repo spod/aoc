@@ -36,7 +36,6 @@ input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 
 @dataclass
 class Loc:
-
     r: int = 0
     c: int = 0
 
@@ -114,7 +113,6 @@ def tail_follow(head, tail, direction):
 
 
 def part1(input):
-
     head = Loc(0, 0)
     tail = Loc(0, 0)
     tail_locations = set()
@@ -122,7 +120,7 @@ def part1(input):
 
     moves = parse_input(input)
 
-    for (direction, count) in moves:
+    for direction, count in moves:
         for _ in range(0, count):
             head.move(direction)
             tail = tail_follow(head, tail, direction)
@@ -164,7 +162,9 @@ def part2(input):
 
     moves = parse_input(input)
 
-    for (direction, count) in moves:
+    for direction, count in moves:
+        print()
+        print("move:", direction, count)
         for _ in range(0, count):
             rope[0].move(direction)
             for k in range(1, len(rope)):
@@ -176,6 +176,6 @@ def part2(input):
     return len(tail_locations)
 
 
-print("test part 2:", part2(test_input))
+# print("test part 2:", part2(test_input))
 print("test part 2 2:", part2(test2_input))
-#print("part 2:", part2(input))
+# print("part 2:", part2(input))

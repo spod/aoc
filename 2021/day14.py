@@ -21,11 +21,11 @@ test_input = [
     "BB -> N",
     "BC -> B",
     "CC -> N",
-    "CN -> C"
+    "CN -> C",
 ]
 
 # so science, ahem
-elements = [chr(x) for x in range(ord('A'), ord('Z') + 1)]
+elements = [chr(x) for x in range(ord("A"), ord("Z") + 1)]
 
 
 def read_input(input):
@@ -33,15 +33,15 @@ def read_input(input):
     rules = {}
     for line in input[1:]:
         if line != "":
-            (pair, inserts) = line.split(' -> ')
+            (pair, inserts) = line.split(" -> ")
             rules[pair] = inserts
     return (template, rules)
 
 
 def step(template, rules):
     newtemplate = ""
-    for i in range(len(template)-1):
-        pair = template[i:i+2]
+    for i in range(len(template) - 1):
+        pair = template[i : i + 2]
         if newtemplate == "":
             newtemplate += pair[0]
         newtemplate += rules[pair] + pair[1]
@@ -72,7 +72,7 @@ def part1(input):
 # We can't just keep growing a string exponentially!
 # Instead we store inner polymer as counts of pairs
 
-Pair = namedtuple('Pair', ['left', 'right'])
+Pair = namedtuple("Pair", ["left", "right"])
 
 
 class Polymer:
@@ -83,7 +83,7 @@ class Polymer:
         self.edge = Pair(polymer[0], polymer[-1])
         self.inner = defaultdict(int)
         for i in range(0, len(polymer) - 1):
-            pair = Pair(polymer[i], polymer[i+1])
+            pair = Pair(polymer[i], polymer[i + 1])
             self.inner[pair] += 1
         # print(f"Polymer<edge={self.edge}, inner={self.inner}>")
 
@@ -114,7 +114,7 @@ class Polymer:
                 min_e = v
             elif v > max_e:
                 max_e = v
-        return int((max_e - min_e)/2)
+        return int((max_e - min_e) / 2)
 
 
 def part2(input):
@@ -129,7 +129,7 @@ def part2(input):
     return p.frequencies()
 
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

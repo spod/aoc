@@ -3,6 +3,7 @@
 from collections import defaultdict
 
 import os.path
+
 test_input = [
     "0,9 -> 5,9",
     "8,0 -> 0,8",
@@ -13,7 +14,7 @@ test_input = [
     "0,9 -> 2,9",
     "3,4 -> 1,4",
     "0,0 -> 8,8",
-    "5,5 -> 8,2"
+    "5,5 -> 8,2",
 ]
 
 
@@ -60,7 +61,7 @@ def pg(grid):
             if grid[x].get(y, 0) >= 1:
                 disp[x].append(f"{grid[x][y]}")
             else:
-                disp[x].append('.')
+                disp[x].append(".")
     for l in disp:
         print("".join(l))
 
@@ -93,7 +94,7 @@ def part2(input):
     return result
 
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

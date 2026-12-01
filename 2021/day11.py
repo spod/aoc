@@ -1,6 +1,7 @@
 #! /usr/bin/env python
 
 import os.path
+
 test_input = [
     "5483143223",
     "2745854711",
@@ -11,7 +12,7 @@ test_input = [
     "2176841721",
     "6882881134",
     "4846848554",
-    "5283751526"
+    "5283751526",
 ]
 
 # First, the energy level of each octopus increases by 1.
@@ -39,8 +40,14 @@ def neighbors(r, c, max_xy):
     min_xy = 0
     for x in [-1, 0, 1]:
         for y in [-1, 0, 1]:
-            if r + x >= min_xy and r + x <= max_xy and c + y >= min_xy and c + y <= max_xy and not (x == 0 and y == 0):
-                neighbors.append((r+x, c+y))
+            if (
+                r + x >= min_xy
+                and r + x <= max_xy
+                and c + y >= min_xy
+                and c + y <= max_xy
+                and not (x == 0 and y == 0)
+            ):
+                neighbors.append((r + x, c + y))
     return neighbors
 
 
@@ -72,10 +79,10 @@ def step_grid(g):
 
         # first bump neighbours for any cells flashed last iteration
         # (and track the ones which were bumped in neighbors_flashed to prevent duplicates)
-        for (r, c) in list(flashed):
+        for r, c in list(flashed):
             if (r, c) not in neighbors_flashed:
                 to_bump = neighbors(r, c, len(g[0]) - 1)
-                for (rr, cc) in to_bump:
+                for rr, cc in to_bump:
                     if (rr, cc) not in flashed:
                         g[rr][cc] += 1
                 neighbors_flashed.add((r, c))
@@ -140,7 +147,7 @@ def part2(input):
     return s
 
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

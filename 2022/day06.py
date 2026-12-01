@@ -20,6 +20,7 @@ input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 if "" in test_input:
     test_input.remove("")
 
+
 # https://docs.python.org/3/library/itertools.html#itertools-recipes
 def sliding_window(iterable, n):
     it = iter(iterable)

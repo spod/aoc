@@ -12,7 +12,7 @@ test_input = [
     "10000",
     "11001",
     "00010",
-    "01010"
+    "01010",
 ]
 input = list((l.strip() for l in open("./inputs/day03").readlines()))
 
@@ -29,20 +29,20 @@ def partA(input):
     for ob in input:
         i = 0
         for b in ob:
-            if b == '1':
+            if b == "1":
                 obs_set_bit_count[i] += 1
             i += 1
 
     # now figure out gamma & epsilon binary
-    gamma_s = ''
-    epsilon_s = ''
+    gamma_s = ""
+    epsilon_s = ""
     for ones in obs_set_bit_count:
         if ones > samples - ones:
-            gamma_s += '1'
-            epsilon_s += '0'
+            gamma_s += "1"
+            epsilon_s += "0"
         else:
-            gamma_s += '0'
-            epsilon_s += '1'
+            gamma_s += "0"
+            epsilon_s += "1"
 
     gamma = int(gamma_s, 2)
     epsilon = int(epsilon_s, 2)
@@ -73,7 +73,7 @@ def col(matrix, column):
 
 
 def binlist2int(binlist):
-    binstring = ''
+    binstring = ""
     for b in binlist:
         binstring += str(b)
     return int(binstring, 2)
@@ -88,7 +88,6 @@ def filter_matrix(matrix, col, want):
 
 
 def partB(input):
-
     # this should use a segment tree or some similar data structure
     # rather than just looping over input again and again and cloning data
     # or maybe use a pandas dataframe or something?

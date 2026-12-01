@@ -19,13 +19,14 @@ iii: out
 test_input = list(ln.strip() for ln in test_input_raw.splitlines())
 input = list((ln.strip() for ln in open(f"./inputs/day{day}").readlines()))
 
+
 class Device:
     label: str
     outputs: list[str]
 
     def __init__(self, input_string: str):
-        self.label = input_string[0:input_string.find(':')]
-        self.outputs = input_string[input_string.find(':')+1:].split()
+        self.label = input_string[0 : input_string.find(":")]
+        self.outputs = input_string[input_string.find(":") + 1 :].split()
 
     def __repr__(self) -> str:
         return str(self)

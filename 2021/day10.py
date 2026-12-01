@@ -1,6 +1,7 @@
 #! /usr/bin/env python
 
 import os.path
+
 test_input = [
     "[({(<(())[]>[[{[]{<()<>>",
     "[(()[<>])]({[<{<<[]>>(",
@@ -11,15 +12,10 @@ test_input = [
     "{<[[]]>}<{[{[{[]{()[[[]",
     "[<(<(<(<{}))><([]([]()",
     "<{([([[(<>()){}]>(<<{{",
-    "<{([{{}}[<[[[<>{}]]]>[]]"
+    "<{([{{}}[<[[[<>{}]]]>[]]",
 ]
 
-matches = {
-    "(": ")",
-    "[": "]",
-    "{": "}",
-    "<": ">"
-}
+matches = {"(": ")", "[": "]", "{": "}", "<": ">"}
 
 
 def check_line(line):
@@ -37,6 +33,7 @@ def check_line(line):
         else:
             print(f"Unexpected {c}")
     return (True, "")
+
 
 # test check_line ...
 #
@@ -60,12 +57,7 @@ def check_line(line):
 #             print(f"OK - {t}")
 
 
-illegal_points = {
-    ")": 3,
-    "]": 57,
-    "}": 1197,
-    ">": 25137
-}
+illegal_points = {")": 3, "]": 57, "}": 1197, ">": 25137}
 
 
 def part1(input):
@@ -89,12 +81,7 @@ def complete_line(line):
     return "".join([matches[c] for c in stack[::-1]])
 
 
-complete_pts = {
-    ')': 1,
-    ']': 2,
-    '}': 3,
-    '>': 4
-}
+complete_pts = {")": 1, "]": 2, "}": 3, ">": 4}
 
 
 def part2(input):
@@ -110,10 +97,10 @@ def part2(input):
                     score += complete_pts[c]
                 scores.append(score)
     scores.sort()
-    return scores[int((len(scores))/2)]
+    return scores[int((len(scores)) / 2)]
 
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

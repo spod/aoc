@@ -1,9 +1,8 @@
 #! /usr/bin/env python
 
 import os.path
-test_input = [
-    "3,4,3,1,2"
-]
+
+test_input = ["3,4,3,1,2"]
 
 
 def simulate(sea, days):
@@ -31,16 +30,16 @@ def simulate(sea, days):
 
 
 def part1(input):
-    sea = [int(x) for x in input[0].split(',')]
+    sea = [int(x) for x in input[0].split(",")]
     return simulate(sea, 80)
 
 
 def part2(input):
-    sea = [int(x) for x in input[0].split(',')]
+    sea = [int(x) for x in input[0].split(",")]
     return simulate(sea, 256)
 
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

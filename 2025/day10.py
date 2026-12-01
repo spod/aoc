@@ -18,7 +18,7 @@ class Lights:
     goal: list[bool]
 
     def __init__(self, lights_input: str):
-        # '[.##.]' 
+        # '[.##.]'
         self.state = [False for _ in range(0, len(lights_input.strip()) - 2)]
         self.goal = [self._sym_to_bool(ch) for ch in lights_input[1:-1]]
 
@@ -27,6 +27,7 @@ class Lights:
 
     def __repr__(self):
         return str(self)
+
     def _sym_to_bool(self, sym: str) -> bool:
         if sym == "#":
             return True
@@ -57,13 +58,13 @@ class Buttons:
         result: list[list[int]] = []
         for char in buttons_input:
             match char:
-                case '(':
+                case "(":
                     result.append([])
-                case ')':
+                case ")":
                     continue
-                case ',':
+                case ",":
                     continue
-                case ' ':
+                case " ":
                     continue
                 case _:
                     result[-1].append(int(char))
@@ -71,9 +72,9 @@ class Buttons:
 
     def __str__(self):
         return f"Buttons(schematics: '{self.schematics}')"
-        
+
     def __repr__(self):
-        return str(self)   
+        return str(self)
 
 
 def parse_input(input: list[str]) -> tuple[list[Lights], list[Buttons]]:
@@ -81,8 +82,8 @@ def parse_input(input: list[str]) -> tuple[list[Lights], list[Buttons]]:
     lights: list[Lights] = []
     buttons: list[Buttons] = []
     for line in input:
-        lights.append(Lights(line[0:line.find(']')]))
-        buttons.append(Buttons(line[line.find(']') + 1: line.find('{') - 1].strip()))
+        lights.append(Lights(line[0 : line.find("]")]))
+        buttons.append(Buttons(line[line.find("]") + 1 : line.find("{") - 1].strip()))
     return (lights, buttons)
 
 
@@ -94,7 +95,9 @@ def part1(input: list[str]):
 
 
 print("test part 1:", part1(test_input))
-import sys; sys.exit()
+import sys
+
+sys.exit()
 print("part 1:", part1(input))
 
 

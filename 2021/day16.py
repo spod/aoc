@@ -2,6 +2,7 @@
 
 
 import os.path
+
 test_cases = [
     (["D2FE28"], None),
     (["38006F45291200"], None),
@@ -14,7 +15,7 @@ test_cases = [
 
 
 def hex2bin(line):
-    return str(bin(int.from_bytes(bytes.fromhex(line), 'big')))[2:]
+    return str(bin(int.from_bytes(bytes.fromhex(line), "big")))[2:]
 
 
 def packet_version(packet):
@@ -33,15 +34,16 @@ def parse_literal_packet(packet):
         return None
     return parse_literal(packet[6:])
 
+
 def parse_literal(bits):
     # literals are groups of 5 bits, first bit indicates if this is the last group or not
     remainder = bits
-    literal = ''
+    literal = ""
     n = 0
     last = False
     while not last:
-        last = bits[n] == '0'
-        literal += bits[n+1:n+5]
+        last = bits[n] == "0"
+        literal += bits[n + 1 : n + 5]
         remainder = remainder[5:]
         n = n + 5
     return (int(literal, 2), remainder)
@@ -58,10 +60,10 @@ def parse_operator_packet(packet):
     #     VVVTTTILLLLLLLLLLLLLLLAAAAAAAAAAABBBBBBBBBBBBBBBB
     # idx 0123456789111111111122
     # idx           012345678901
-    # 
+    #
     # val 1   0 0        27
     #
-    if length_type == '0':
+    if length_type == "0":
         print(f"  - 15 bit length ({packet[7:20]}) = {int(packet[7:20], 2)}")
         sub_packet_bits_to_read = int(packet[7:20], 2)
         print(f"    - TODO read {sub_packet_bits_to_read} bits of sub packets")
@@ -70,16 +72,16 @@ def parse_operator_packet(packet):
         rest = packet[20:]
         while len(rest) >= 5:
             (v, rest) = parse_literal(rest)
-            print(v, ' ', rest, ' ', end = ' ')
+            print(v, " ", rest, " ", end=" ")
         print()
     # Operator Length Type 1
     #     11101110000000001101010000001100100000100011000001100000
     #     VVVTTTILLLLLLLLLLLAAAAAAAAAAABBBBBBBBBBBCCCCCCCCCCC
     # idx 0123456789111111111122
     # idx           012345678901
-    # 
+    #
     # val 7   3 1      #
-    if length_type == '1':
+    if length_type == "1":
         print(f"  - 11 bit length ({packet[7:18]}) = {int(packet[7:18], 2)}")
         sub_packets_to_read = int(packet[7:18], 2)
         print(f"    - TODO read {sub_packets_to_read} sub packets")
@@ -99,7 +101,8 @@ def part1(input):
     versions = []
     versions.append(packet_version(packet))
     print(
-        f"Debug info for packet: {input[0]} ({packet})\n - version: {packet_version(packet)}\n - type: {packet_type(packet)}")
+        f"Debug info for packet: {input[0]} ({packet})\n - version: {packet_version(packet)}\n - type: {packet_type(packet)}"
+    )
     if packet_type(packet) == 4:
         print(f" - literal packet, value: {parse_literal_packet(packet)}")
     else:
@@ -112,15 +115,16 @@ def part1(input):
 def part2(input):
     return None
 
-print(parse_literal('01010000001100100000100011000001100000'))
+
+print(parse_literal("01010000001100100000100011000001100000"))
 
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 for t in test_cases:
     print(f"test part1({t[0]}): {part1(t[0])}, should be: {t[1]}")
-#print("part 1:", part1(input))
+# print("part 1:", part1(input))
 # for t in test_cases:
 #     print(f"- test part2({t[0]}): {part2(t[0])}, should be: {t[1]}")
 # print("part 2:", part2(input))

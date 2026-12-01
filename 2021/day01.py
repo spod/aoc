@@ -27,7 +27,7 @@ def partB(input):
     depth_increases = 0
     for i in range(len(input) - 3 + 1):
         # print(input[i: i + 3], sum(input[i: i + 3]))
-        sweep_sum = sum(input[i: i + 3])
+        sweep_sum = sum(input[i : i + 3])
         if sweep_sum > prev_sum and prev_sum != -1:
             depth_increases += 1
         prev_sum = sweep_sum

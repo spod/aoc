@@ -31,8 +31,11 @@ def pl(line):
 
 
 def part1(input):
-    return len(list(filter(lambda t: t[0].issubset(t[1]) or t[1].issubset(t[0]),
-                           map(pl, input))))
+    return len(
+        list(
+            filter(lambda t: t[0].issubset(t[1]) or t[1].issubset(t[0]), map(pl, input))
+        )
+    )
 
 
 print("test part 1:", part1(test_input))

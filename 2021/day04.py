@@ -1,6 +1,7 @@
 #! /usr/bin/env python
 
 import os.path
+
 test_input = [
     "7,4,9,5,11,17,23,2,0,14,21,24,10,16,13,6,15,25,12,22,18,20,8,19,3,26,1",
     "",
@@ -20,7 +21,7 @@ test_input = [
     "10 16 15  9 19",
     "18  8 23 26 20",
     "22 11 13  6  5",
-    " 2  0 12  3  7"
+    " 2  0 12  3  7",
 ]
 
 
@@ -44,12 +45,14 @@ def read_bingo_boards(input):
 
 
 def score_card():
-    return [[False, False, False, False, False],
-            [False, False, False, False, False],
-            [False, False, False, False, False],
-            [False, False, False, False, False],
-            [False, False, False, False, False]
-            ]
+    return [
+        [False, False, False, False, False],
+        [False, False, False, False, False],
+        [False, False, False, False, False],
+        [False, False, False, False, False],
+        [False, False, False, False, False],
+    ]
+
 
 def bingo_board(b):
     for r in range(5):
@@ -60,6 +63,7 @@ def bingo_board(b):
             return True
     return False
 
+
 def update_score_board(b, s, n):
     for r in range(5):
         for c in range(5):
@@ -68,13 +72,14 @@ def update_score_board(b, s, n):
                 return s
     return s
 
+
 def calculate_board_points(b, s, d):
     sums = 0
     for r in range(5):
         for c in range(5):
             if not s[r][c]:
                 sums += b[r][c]
-            #print(f"r: {r}, c: {c}, b[r][c]: {b[r][c]}, s[r][c]: {s[r][c]}, sums: {sums}")
+            # print(f"r: {r}, c: {c}, b[r][c]: {b[r][c]}, s[r][c]: {s[r][c]}, sums: {sums}")
 
     return sums * d
 
@@ -82,6 +87,7 @@ def calculate_board_points(b, s, d):
 def pb(b):
     for r in range(5):
         print(" ".join([str(x) for x in b[r]]))
+
 
 def part1(input):
     # board is 5 x 5 [[n, n, n, n, n], ... ]
@@ -131,6 +137,8 @@ def part2(input):
                         last_winning_score = board_score
 
     return last_winning_score
+
+
 # test
 # print(bingo_board(score_card()))
 # print(bingo_board([[False, False, False, False, False],
@@ -164,7 +172,7 @@ def part2(input):
 # print(calculate_board_points(wb,ws))
 # import sys; sys.exit(0)
 
-day = os.path.basename(__file__).split('.')[0][-2:]
+day = os.path.basename(__file__).split(".")[0][-2:]
 input = list((l.strip() for l in open(f"./inputs/day{day}").readlines()))
 print(f"Day {day}")
 print("test part 1:", part1(test_input))

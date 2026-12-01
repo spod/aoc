@@ -15,14 +15,14 @@ def partA(input):
     horizontal = 0
     depth = 0
     for move in input:
-        (direction, unit) = move.split(' ')
+        (direction, unit) = move.split(" ")
         unit = int(unit)
         # print('direction', direction, 'unit', unit)
-        if direction == 'forward':
+        if direction == "forward":
             horizontal += unit
-        elif direction == 'down':
+        elif direction == "down":
             depth += unit
-        elif direction == 'up':
+        elif direction == "up":
             depth -= unit
         else:
             print("invalid move", move)
@@ -38,17 +38,17 @@ def partB(input):
     depth = 0
     aim = 0
     for move in input:
-        (direction, unit) = move.split(' ')
+        (direction, unit) = move.split(" ")
         unit = int(unit)
         # print('direction', direction, 'unit', unit)
-        if direction == 'forward':
+        if direction == "forward":
             horizontal += unit
             depth += aim * unit
-        elif direction == 'down':
-            #depth += unit
+        elif direction == "down":
+            # depth += unit
             aim += unit
-        elif direction == 'up':
-            #depth -= unit
+        elif direction == "up":
+            # depth -= unit
             aim -= unit
         else:
             print("invalid move", move)
