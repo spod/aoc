@@ -59,6 +59,7 @@ def val(ch: str) -> int:
             sys.stderr.write(f"ERROR: invalid input - '{ch}'\n")
             sys.exit(1)
 
+
 # TODO replace with a static map/dict
 def rval(val: int) -> str:
     match val:
@@ -87,13 +88,10 @@ def distance(pos: str, target: str) -> int:
 
 def execute(program: str) -> int:
     result = 0
-    pos = "r"
+    cur = "r"
     for instruction in program:
-        nxt = distance(pos, instruction)
-        # print(f"pos: {pos} ({val(pos)}), instruction: {instruction}, nxt: {nxt}, result: {result}")
-        result += nxt
-        pos = instruction
-    # print(f"END pos: {pos}, result: {result}")
+        result += distance(cur, instruction)
+        cur = instruction
     return result
 
 
@@ -110,9 +108,46 @@ def part1(input: list[str]):
 print("test part 1:", part1(test_input))
 print("part 1:", part1(input))
 
+print()
+print()
+
+test_input_raw = """
+rybryb
+vrvbvg
+groovyyoyo
+roygbvroygbvroygbv
+"""
+
+test_input = list(ln.strip() for ln in test_input_raw.splitlines())
+
+
+def lengthen(program: str) -> str:
+    result: list[str] = []
+    candidates = list(program)
+    cur = "r"
+
+    while len(candidates) > 0:
+        best = None
+        best_distance = 0
+        for candidate in candidates:
+            if distance(cur, candidate) > best_distance:
+                best_distance = distance(cur, candidate)
+                best = candidate
+        result.append(best)
+        candidates.remove(best)
+
+    return "".join(result)
+
 
 def part2(input: list[str]):
-    return None
+    result = None
+    for program in input:
+        if program == "":
+            continue
+        long_program = lengthen(program)
+        result = execute(long_program)
+        print(f"program: '{program}', long program: '{long_program}', result: {result}")
+    return result
 
 
 print("test part 2:", part2(test_input))
