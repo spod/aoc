@@ -127,7 +127,7 @@ def lengthen(program: str) -> str:
     cur = "r"
 
     while len(candidates) > 0:
-        best = None
+        best = ''
         best_distance = 0
         for candidate in candidates:
             if distance(cur, candidate) > best_distance:
