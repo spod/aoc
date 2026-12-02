@@ -89,7 +89,7 @@ print()
 print()
 
 
-# looking at output this could be replaced with a sort:
+# looking at output this could be replaced with a sort - see lengthen_v2 below
 #   program: 'roygbvroygbvroygbv', long program: 'rrrvvvbbbgggyyyooo', result: 103
 # leaving "as is", this code worked first time!
 def lengthen(program: str) -> str:
@@ -122,8 +122,8 @@ def part2(input: list[str]):
     """Solve part 2, for test inputs only return last value."""
     result = None
     for program in input:
-        # long_program = lengthen(program)
-        long_program = lengthen_v2(program)
+        long_program = lengthen(program)
+        # long_program = lengthen_v2(program)
         result = execute(long_program)
         print(f"program: '{program}', long program: '{long_program}', result: {result}")
     return result
