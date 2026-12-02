@@ -5,29 +5,9 @@ import sys
 day = os.path.basename(__file__).split(".")[0][-2:]
 print(f"Day {day}")
 
-#
-# roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv ...
-# prog: obbvb
-# roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-# ^
-# o
-# roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-#  ^ (1)
-# b
-# roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-#     ^ (3)
-# b
-# roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-#           ^ (6)
-# v
-# roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-#            ^ (1)
-# roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv
-# b
-#                 ^ (5)
-#
-# 1 + 3 + 6 + 1 + 5 = 16
-#
+input = list((ln.strip() for ln in open(f"./inputs/day{day}").readlines()))
+if "" in input:
+    input.remove("")
 
 test_input_raw = """
 obbvb
@@ -35,58 +15,56 @@ roygbv
 vbgyor
 vvvvvv
 """
-
 test_input = list(ln.strip() for ln in test_input_raw.splitlines())
-input = list((ln.strip() for ln in open(f"./inputs/day{day}").readlines()))
+if "" in test_input:
+    test_input.remove("")
+
+# we have slightly different test input for part 2
+test_input_raw_p2 = """
+rybryb
+vrvbvg
+groovyyoyo
+roygbvroygbvroygbv
+"""
+test_input_p2 = list(ln.strip() for ln in test_input_raw_p2.splitlines())
+if "" in test_input_p2:
+    test_input_p2.remove("")
+
+# map input character to an int value
+ROYGB_VAL = {"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}
 
 
-# TODO replace with a static map/dict
 def val(ch: str) -> int:
-    match ch:
-        case "r":
-            return 0
-        case "o":
-            return 1
-        case "y":
-            return 2
-        case "g":
-            return 3
-        case "b":
-            return 4
-        case "v":
-            return 5
-        case _:
-            sys.stderr.write(f"ERROR: invalid input - '{ch}'\n")
-            sys.exit(1)
+    """returns int value for input character, exits on invalid input."""
+    result = ROYGB_VAL.get(ch, -1)
+    if result == -1:
+        sys.stderr.write(f"ERROR: invalid input - '{ch}'\n")
+        sys.exit(1)
+    return result
 
 
-# TODO replace with a static map/dict
-def rval(val: int) -> str:
-    match val:
-        case 0:
-            return "r"
-        case 1:
-            return "o"
-        case 2:
-            return "y"
-        case 3:
-            return "g"
-        case 4:
-            return "b"
-        case 5:
-            return "v"
-        case _:
-            sys.stderr.write(f"ERROR: invalid input - '{val}'\n")
-            sys.exit(1)
+def sort_val(ch: str) -> int:
+    """returns int value for input character, exits on invalid input
+    special case for lengthen_v2 - treat r as 6"""
+    if ch == "r":
+        return 6
+    result = ROYGB_VAL.get(ch, -1)
+    if result == -1:
+        sys.stderr.write(f"ERROR: invalid input - '{ch}'\n")
+        sys.exit(1)
+    return result
 
 
 def distance(pos: str, target: str) -> int:
+    """Calculate the distance between pos and target."""
+    # mod 6 artithmetic - if we need to go from X to next X it's always 6
     if pos == target:
         return 6
     return (val(target) - val(pos) + 6) % 6
 
 
 def execute(program: str) -> int:
+    """Execute provided program and return distance moved."""
     result = 0
     cur = "r"
     for instruction in program:
@@ -96,10 +74,9 @@ def execute(program: str) -> int:
 
 
 def part1(input: list[str]):
+    """Solve part 1, for test inputs only return last value."""
     result = None
     for program in input:
-        if program == "":
-            continue
         result = execute(program)
         print(f"program: '{program}', result: {result}")
     return result
@@ -111,23 +88,17 @@ print("part 1:", part1(input))
 print()
 print()
 
-test_input_raw = """
-rybryb
-vrvbvg
-groovyyoyo
-roygbvroygbvroygbv
-"""
 
-test_input = list(ln.strip() for ln in test_input_raw.splitlines())
-
-
+# looking at output this could be replaced with a sort:
+#   program: 'roygbvroygbvroygbv', long program: 'rrrvvvbbbgggyyyooo', result: 103
+# leaving "as is", this code worked first time!
 def lengthen(program: str) -> str:
+    """Give input program, return sequence which covers longest distance"""
     result: list[str] = []
     candidates = list(program)
     cur = "r"
-
     while len(candidates) > 0:
-        best = ''
+        best = ""
         best_distance = 0
         for candidate in candidates:
             if distance(cur, candidate) > best_distance:
@@ -135,20 +106,28 @@ def lengthen(program: str) -> str:
                 best = candidate
         result.append(best)
         candidates.remove(best)
-
     return "".join(result)
 
 
+# implement comment above
+# required order is a reverse of values with r treated as 6 (not 0)
+def lengthen_v2(program: str) -> str:
+    solution = sorted(
+        zip([sort_val(i) for i in list(program)], list(program)), reverse=True
+    )
+    return "".join([t[1] for t in solution])
+
+
 def part2(input: list[str]):
+    """Solve part 2, for test inputs only return last value."""
     result = None
     for program in input:
-        if program == "":
-            continue
-        long_program = lengthen(program)
+        # long_program = lengthen(program)
+        long_program = lengthen_v2(program)
         result = execute(long_program)
         print(f"program: '{program}', long program: '{long_program}', result: {result}")
     return result
 
 
-print("test part 2:", part2(test_input))
+print("test part 2:", part2(test_input_p2))
 print("part 2:", part2(input))
