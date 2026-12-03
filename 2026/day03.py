@@ -186,6 +186,10 @@ def grid_trees(g: Grid, tree: str) -> list[Point]:
     return result
 
 
+def filter_candidates(t: Point, remainder: tuple[Point, Point, Point]) -> bool:
+    return remainder[0] >= t and remainder[1] >= t and remainder[2] >= t
+
+
 def grid_tree_squares(g: Grid) -> int:
     trees = grid_trees(g, "#")
     tree_squares: set[Square] = set()
@@ -193,8 +197,13 @@ def grid_tree_squares(g: Grid) -> int:
         remainder = trees.copy()
         remainder.remove(tree)
         # TODO - we should only generate valid squares, not just all combinations ...
-        # maybe even as a first step we can at least filter out anything in remainder which isn't on a row or column line matching tree?
-        possible_squares = list(combinations(remainder, 3))
+        #  for now we are just filtering out any squares with points < tree
+        #  see filter_candidates above ...
+        possible_squares = list(
+            filter(
+                lambda t: filter_candidates(tree, t), list(combinations(remainder, 3))
+            )
+        )
         for candidate in possible_squares:
             square = Square(tree, candidate[0], candidate[1], candidate[2])
             if square not in tree_squares:

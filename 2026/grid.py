@@ -1,5 +1,5 @@
 from math import dist
-from typing import Self
+from typing import Any, Self
 
 
 class Point:
@@ -10,9 +10,38 @@ class Point:
         self.r = r
         self.c = c
 
+    def __eq__(self, other: Any) -> bool:
+        if isinstance(other, Point):
+            return self.r == other.r and self.c == other.c
+        return False
+
+    def __gt__(self, other: Self):
+        if self.c > other.c:
+            return True
+        elif self.c == other.c:
+            return self.r > other.r
+        return False
+
+    def __lt__(self, other: Self):
+        return not self > other
+
+    def __ge__(self, other: Self):
+        if self.c > other.c:
+            return True
+        elif self.c == other.c:
+            return self.r >= other.r
+        return False
+
+    def __le__(self, other: Self):
+        if self.c < other.c:
+            return True
+        elif self.c == other.c:
+            return self.r <= other.r
+        return False
+
     # TODO research how to type magic methods like __add__
-    def __add__(self, other):  # type: ignore
-        return Point(self.r + other.r, self.c + other.c)  # type: ignore
+    def __add__(self, other: Self) -> Point:
+        return Point(selfs.r + other.r, self.c + other.c)  # type: ignore
 
     def __str__(self) -> str:
         return f"Point({self.r}, {self.c})"
@@ -76,7 +105,7 @@ class Line:
     def slope(self) -> float:
         # x1, y1, x2, y2 -> (y2-y1)/(x2-x1)
         if (self.p2.r - self.p1.r) == 0:
-            return float('inf')
+            return float("inf")
         return (self.p2.c - self.p1.c) / (self.p2.r - self.p1.r)
 
 
