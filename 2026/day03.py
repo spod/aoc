@@ -1,7 +1,6 @@
 #! /usr/bin/env python3
 import os.path
 
-from itertools import combinations
 from math import atan, degrees
 from typing import Self
 
@@ -20,26 +19,26 @@ test_input_raw = """
 
 test_input_grids = [
     # one square
-    """
-#...#
-.....
-.....
-.....
-#...#
-""",
-    """
-.#..#
-.....
-.....
-.#..#
-.....
-""",
-    """
-.....
-.....
-.##..
-.##..
-.....""",
+#     """
+# #...#
+# .....
+# .....
+# .....
+# #...#
+# """,
+#     """
+# .#..#
+# .....
+# .....
+# .#..#
+# .....
+# """,
+#     """
+# .....
+# .....
+# .##..
+# .##..
+# .....""",
     """
 #.###
 .##.#
@@ -175,46 +174,62 @@ class Square:
         )
 
 
-def grid_trees(g: Grid, tree: str) -> list[Point]:
+def grid_trees(g: Grid, tree: str) -> tuple[list[Point], dict[int, list[Point]], dict[int, list[Point]]]:
     """Return list of Points in grid g with value tree."""
     result: list[Point] = []
+    result_by_col: dict[int, list[Point]] = {}
+    result_by_row: dict[int, list[Point]] = {}
+
     for r in range(g.rows + 1):
         for c in range(g.cols + 1):
             p = Point(r, c)
             if g.get_value_at(p) == tree:
                 result.append(p)
-    return result
-
-
-def filter_candidates(t: Point, remainder: tuple[Point, Point, Point]) -> bool:
-    return remainder[0] >= t and remainder[1] >= t and remainder[2] >= t
+                if result_by_col.get(c) is None:
+                    result_by_col[c] = []
+                if result_by_row.get(r) is None:
+                    result_by_row[r] = []
+                result_by_col[c].append(p)
+                result_by_row[r].append(p)
+    return (result, result_by_col, result_by_row)
 
 
 def grid_tree_squares(g: Grid) -> int:
-    trees = grid_trees(g, "#")
+    trees, trees_by_col, trees_by_row = grid_trees(g, "#")
+    print(f"grid: {g.rows + 1} x {g.cols + 1}, trees: {len(trees)}")
+    g.print()
+    # print(f"trees: {len(trees)}; trees_by_col: {trees_by_col}, trees_by_row: {trees_by_row}")
     tree_squares: set[Square] = set()
     for tree in trees:
-        remainder = trees.copy()
-        remainder.remove(tree)
-        # TODO - we should only generate valid squares, not just all combinations ...
-        #  for now we are just filtering out any squares with points < tree
-        #  see filter_candidates above ...
-        possible_squares = list(
-            filter(
-                lambda t: filter_candidates(tree, t), list(combinations(remainder, 3))
-            )
-        )
-        for candidate in possible_squares:
-            square = Square(tree, candidate[0], candidate[1], candidate[2])
-            if square not in tree_squares:
-                if square.valid():
-                    tree_squares.add(square)
+        # a ... b
+        # .     .
+        # c ... d
+
+        possible_bs = trees_by_row[tree.r]
+        possible_bs = list(filter(lambda p: p > tree, possible_bs))
+        possible_cs = trees_by_col[tree.c]
+        possible_cs = list(filter(lambda p: p > tree, possible_cs))
+  
+        # print(f"for tree: {tree}, possible bs: {possible_bs}, possible cs: {possible_cs}")
+ 
+        if len(possible_bs) == 0 or len(possible_cs) == 0:
+            # print(f"skipping tree: {tree}")
+            continue
+
+        for cand_b in possible_bs:
+            for cand_c in possible_cs:
+                cand_d = Point(cand_c.r, cand_b.c)
+                if cand_d in trees_by_row[cand_d.r]:
+                    square = Square(tree, cand_b, cand_c, cand_d)
+                    if square.valid():
+                        # print(f"found square: {square}")
+                        tree_squares.add(square)
+  
     return len(tree_squares)
 
 
 def part1(input: list[str]):
     g = build_grid(input)
-    g.print()
     return grid_tree_squares(g)
 
 
@@ -222,8 +237,9 @@ for test_grid_input_raw in test_input_grids:
     test_grid_input = list(ln.strip() for ln in test_grid_input_raw.splitlines())
     test_grid_input.remove("")
     print("test part 1:", part1(test_grid_input))
+    print()
 
-print("part 1:", part1(input))
+# print("part 1:", part1(input))
 
 
 def part2(input: list[str]):
