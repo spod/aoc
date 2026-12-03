@@ -97,8 +97,6 @@ if "" in input:
 class Square:
     """A square with ordered points, may not be valid."""
 
-    # TODO make this hashable and have hash be the same for abcd and bcda, cdab etc
-
     # A -> B
     #   /
     # C -> D
@@ -129,17 +127,21 @@ class Square:
         self.d = points[3]
 
     def __eq__(self, other: Self) -> bool:  # type: ignore
-        return hash(self) == hash(other) and (self.area() == other.area())
+        return hash(self) == hash(other)
 
     def __hash__(self) -> int:
-        return hash(tuple(sorted(
-            [
-                (self.a.r, self.a.c),
-                (self.b.r, self.b.c),
-                (self.c.r, self.c.c),
-                (self.d.r, self.d.c),
-            ]
-        )))
+        return hash(
+            tuple(
+                sorted(
+                    [
+                        (self.a.r, self.a.c),
+                        (self.b.r, self.b.c),
+                        (self.c.r, self.c.c),
+                        (self.d.r, self.d.c),
+                    ]
+                )
+            )
+        )
 
     def __str__(self) -> str:
         return f"Square({self.a}, {self.b}, {self.c}, {self.d})"
@@ -190,6 +192,8 @@ def grid_tree_squares(g: Grid) -> int:
     for tree in trees:
         remainder = trees.copy()
         remainder.remove(tree)
+        # TODO - we should only generate valid squares, not just all combinations ...
+        # maybe even as a first step we can at least filter out anything in remainder which isn't on a row or column line matching tree?
         possible_squares = list(combinations(remainder, 3))
         for candidate in possible_squares:
             square = Square(tree, candidate[0], candidate[1], candidate[2])
@@ -211,9 +215,6 @@ for test_grid_input_raw in test_input_grids:
     print("test part 1:", part1(test_grid_input))
 
 print("part 1:", part1(input))
-
-import sys
-sys.exit(0)
 
 
 def part2(input: list[str]):
