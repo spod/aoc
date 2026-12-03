@@ -40,8 +40,8 @@ class Point:
         return False
 
     # TODO research how to type magic methods like __add__
-    def __add__(self, other: Self) -> Point:
-        return Point(selfs.r + other.r, self.c + other.c)  # type: ignore
+    def __add__(self, other: Self) -> Self:
+        return Point(self.r + other.r, self.c + other.c)  # type: ignore
 
     def __str__(self) -> str:
         return f"Point({self.r}, {self.c})"

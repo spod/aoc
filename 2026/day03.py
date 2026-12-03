@@ -19,26 +19,26 @@ test_input_raw = """
 
 test_input_grids = [
     # one square
-#     """
-# #...#
-# .....
-# .....
-# .....
-# #...#
-# """,
-#     """
-# .#..#
-# .....
-# .....
-# .#..#
-# .....
-# """,
-#     """
-# .....
-# .....
-# .##..
-# .##..
-# .....""",
+    """
+#...#
+.....
+.....
+.....
+#...#
+""",
+    """
+.#..#
+.....
+.....
+.#..#
+.....
+""",
+    """
+.....
+.....
+.##..
+.##..
+.....""",
     """
 #.###
 .##.#
@@ -174,7 +174,9 @@ class Square:
         )
 
 
-def grid_trees(g: Grid, tree: str) -> tuple[list[Point], dict[int, list[Point]], dict[int, list[Point]]]:
+def grid_trees(
+    g: Grid, tree: str
+) -> tuple[list[Point], dict[int, list[Point]], dict[int, list[Point]]]:
     """Return list of Points in grid g with value tree."""
     result: list[Point] = []
     result_by_col: dict[int, list[Point]] = {}
@@ -196,35 +198,23 @@ def grid_trees(g: Grid, tree: str) -> tuple[list[Point], dict[int, list[Point]],
 
 def grid_tree_squares(g: Grid) -> int:
     trees, trees_by_col, trees_by_row = grid_trees(g, "#")
-    print(f"grid: {g.rows + 1} x {g.cols + 1}, trees: {len(trees)}")
-    g.print()
-    # print(f"trees: {len(trees)}; trees_by_col: {trees_by_col}, trees_by_row: {trees_by_row}")
     tree_squares: set[Square] = set()
     for tree in trees:
         # a ... b
         # .     .
         # c ... d
-
-        possible_bs = trees_by_row[tree.r]
-        possible_bs = list(filter(lambda p: p > tree, possible_bs))
-        possible_cs = trees_by_col[tree.c]
-        possible_cs = list(filter(lambda p: p > tree, possible_cs))
-  
-        # print(f"for tree: {tree}, possible bs: {possible_bs}, possible cs: {possible_cs}")
- 
+        possible_bs = list(filter(lambda p: p > tree, trees_by_row[tree.r]))
+        possible_cs = list(filter(lambda p: p > tree, trees_by_col[tree.c]))
         if len(possible_bs) == 0 or len(possible_cs) == 0:
-            # print(f"skipping tree: {tree}")
+            # we can't form a square so skip this tree
             continue
-
         for cand_b in possible_bs:
             for cand_c in possible_cs:
                 cand_d = Point(cand_c.r, cand_b.c)
                 if cand_d in trees_by_row[cand_d.r]:
                     square = Square(tree, cand_b, cand_c, cand_d)
                     if square.valid():
-                        # print(f"found square: {square}")
                         tree_squares.add(square)
-  
     return len(tree_squares)
 
 
@@ -239,7 +229,7 @@ for test_grid_input_raw in test_input_grids:
     print("test part 1:", part1(test_grid_input))
     print()
 
-# print("part 1:", part1(input))
+print("part 1:", part1(input))
 
 
 def part2(input: list[str]):
